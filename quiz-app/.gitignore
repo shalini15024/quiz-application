@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv*/
+env/
+.venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+nosetests.xml
+coverage.xml
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Pycharm / VSCode configs
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Django stuff
+*.sqlite3
+media/
+staticfiles/
+
+# Flask stuff
+instance/
+*.db
+
+# Environment variables file
+.env
+*.env
+
+# MyPy
+.mypy_cache/
+
+# Others
+.DS_Store

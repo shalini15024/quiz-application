@@ -1,0 +1,11 @@
+# ai-enabled adaptive quiz system
+# required dependencies
+
+# web framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+
+# data handling
+pandas==2.2.2
+
+# note: sqlite3, json, os, time are included in python standard library

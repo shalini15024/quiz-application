@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Adaptive Quiz System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>AI Adaptive Quiz</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn" onclick="showView('home')">Home</button>
+                <button class="nav-btn" onclick="showView('leaderboard')">Leaderboard</button>
+                <button class="nav-btn" onclick="showView('stats')">Stats</button>
+            </nav>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div id="home-view" class="view active">
+            <div class="hero">
+                <h2 class="hero-title">Test Your Knowledge with AI</h2>
+                <p class="hero-subtitle">An intelligent adaptive quiz system powered by Machine Learning algorithms</p>
+                
+                <div class="card">
+                    <h3>Start Your Quiz</h3>
+                    <form id="start-form" onsubmit="startQuiz(event)">
+                        <div class="form-group">
+                            <label for="username">Your Name</label>
+                            <input type="text" id="username" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="num-questions">Number of Questions</label>
+                            <select id="num-questions">
+                                <option value="5">5 Questions</option>
+                                <option value="10">10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Start Quiz</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="view">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-bar"></div>
+                    </div>
+                    <div class="quiz-meta">
+                        <span id="question-counter">Question 1 of 5</span>
+                        <span class="skill-badge" id="skill-level">Skill: 2</span>
+                    </div>
+                </div>
+
+                <div class="card quiz-card">
+                    <div class="topic-badge" id="topic-badge">Topic</div>
+                    <h3 class="question-text" id="question-text">Loading question...</h3>
+                    
+                    <form id="answer-form" onsubmit="submitAnswer(event)">
+                        <div class="form-group">
+                            <input type="text" id="answer-input" placeholder="Type your answer here..." autocomplete="off" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Submit Answer</button>
+                    </form>
+
+                    <div id="feedback" class="feedback hidden">
+                        <div class="feedback-content">
+                            <span id="feedback-icon"></span>
+                            <p id="feedback-text"></p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary View -->
+        <div id="summary-view" class="view">
+            <div class="summary-container">
+                <div class="card">
+                    <div class="summary-header">
+                        <div class="trophy-icon">&#127942;</div>
+                        <h2>Quiz Complete!</h2>
+                        <p id="username-display"></p>
+                    </div>
+
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg class="score-svg" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#e5e7eb" stroke-width="20"/>
+                                <circle id="score-circle" cx="100" cy="100" r="90" fill="none" stroke="url(#scoreGrad)" stroke-width="20" 
+                                        stroke-linecap="round" transform="rotate(-90 100 100)"/>
+                                <defs>
+                                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#667eea"/>
+                                        <stop offset="100%" style="stop-color:#764ba2"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="score-text">
+                                <span id="score-percentage">0%</span>
+                                <span id="score-fraction">0/0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Average Skill</div>
+                            <div class="stat-value" id="avg-skill">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Final Skill</div>
+                            <div class="stat-value" id="final-skill">0</div>
+                        </div>
+                    </div>
+
+                    <div id="topic-performance" class="topic-performance"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showView('home')">Take Another Quiz</button>
+                        <button class="btn btn-secondary" onclick="showView('leaderboard')">View Leaderboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard View -->
+        <div id="leaderboard-view" class="view">
+            <div class="card">
+                <h2>Leaderboard</h2>
+                <p class="subtitle">Top performers across all quizzes</p>
+                <div id="leaderboard-content">
+                    <div class="loading">Loading leaderboard...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats View -->
+        <div id="stats-view" class="view">
+            <div class="card">
+                <h2>Overall Statistics</h2>
+                <div id="stats-content">
+                    <div class="loading">Loading statistics...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
